@@ -44,6 +44,11 @@
       "ko": "이 지역 길 정보에 하우징 건물이 빠져 있음. vnav rebuild 명령으로 다시 만들어야 함."
     },
     {
+      "de": " Das Wegenetz reicht nicht bis zum Ziel, der Weg endet {MetersRemaining(shortfall)} davor.",
+      "en": " The navigation mesh does not reach the target; the path ends {MetersRemaining(shortfall)} short of it.",
+      "ko": " 길 정보가 목적지까지 닿지 않음. 길이 목적지 {MetersRemaining(shortfall)} 앞에서 끝남."
+    },
+    {
       "de": " Das Ziel liegt nahe dem Ätheryt {aetheryteName}. Reise per Aethernet dorthin.",
       "en": " The destination is near the aetheryte {aetheryteName}. Travel there via the aethernet.",
       "ko": " 목적지가 에테라이트 {aetheryteName} 근처에 있음. 전송망으로 이동해야 함."
@@ -117,6 +122,11 @@
       "de": " Vor {after}.",
       "en": " Before {after}.",
       "ko": " {after} 앞."
+    },
+    {
+      "de": " Wenn du den Weg dorthin kennst, lauf ihn einmal selbst ab: {key} startet und beendet die Aufzeichnung einer Spur. Danach nehme ich sie.",
+      "en": " If you know the way there, walk it once yourself: {key} starts and stops recording a trail. I will use it after that.",
+      "ko": " 가는 길을 알면 한 번 직접 걸어 가면 됨: {key} 키로 발자취 기록을 시작하고 종료함. 그다음부터는 그 발자취를 따라감."
     },
     {
       "de": " Wirkt: {effects}.",
@@ -444,6 +454,11 @@
       "ko": "주의, UnlockLink 값은 {known}, 창은 {windowKnown}."
     },
     {
+      "de": "Abgang. {name} liegt noch {flatMetres:F0} Meter {direction}.{TargetHeight(rise)}",
+      "en": "Way down. {name} is still {flatMetres:F0} meters {direction}.{TargetHeight(rise)}",
+      "ko": "내려가는 길. {name}까지 아직 {direction} 방향으로 {flatMetres:F0}미터 남음.{TargetHeight(rise)}"
+    },
+    {
       "de": "Abgeschlossene Inhalte",
       "en": "Completed content",
       "ko": "모집 참가 조건"
@@ -707,6 +722,11 @@
       "de": "Anstoß- und Kantentöne",
       "en": "Bump and ledge tones",
       "ko": "부딪힘과 높낮이 알림음"
+    },
+    {
+      "de": "Arsenal als Klassenliste",
+      "en": "Armoury Chest as class list",
+      "ko": "장비함을 클래스 목록으로 보기"
     },
     {
       "de": "Arsenaltruhe, Klassen: {count}",
@@ -1424,6 +1444,11 @@
       "ko": "손에 든 카드 {count}장."
     },
     {
+      "de": "Den eingetragenen Punkt von {name} erreiche ich nicht. Lauf beendet.",
+      "en": "I cannot reach the recorded point for {name}. Walk ended.",
+      "ko": "{name} 쪽으로 기록해 둔 지점에 갈 수 없음. 자동 이동 종료."
+    },
+    {
       "de": "Der Bodenzielmodus ist gerade nicht lesbar.",
       "en": "Ground targeting cannot be read right now.",
       "ko": "지금은 지면 조준 모드를 읽을 수 없음."
@@ -1542,6 +1567,11 @@
       "de": "Die Interaktion konnte nicht angefordert werden. Bitte versuche es erneut.",
       "en": "Could not request interaction. Please try again.",
       "ko": "조작을 요청할 수 없음. 다시 시도해야 함."
+    },
+    {
+      "de": "Die Klangdateien des neuen Klangsatzes fehlen, ich spiele die klassischen Töne. Bitte das Plugin neu installieren.",
+      "en": "The sound files of the new sound set are missing; playing the classic sounds. Please reinstall the plugin.",
+      "ko": "새 소리 세트 파일이 없어서 클래식 소리를 재생함. 플러그인을 다시 설치해야 함."
     },
     {
       "de": "Die Kollisionsabfrage des Spiels ist nicht erreichbar.",
@@ -1762,6 +1792,16 @@
       "de": "Dunkelritter",
       "en": "Dark Knight",
       "ko": "암흑기사"
+    },
+    {
+      "de": "Durch die Tür komme ich nicht. Lauf beendet.",
+      "en": "I cannot get through the door. Walk ended.",
+      "ko": "문을 지나갈 수 없음. 자동 이동 종료."
+    },
+    {
+      "de": "Durch die Tür von {name}, sieben Meter geradeaus nach Norden.",
+      "en": "Through the door for {name}, seven metres straight north.",
+      "ko": "{name} 쪽 문을 지나는 중, 북쪽으로 7미터 직진."
     },
     {
       "de": "Ebene",
@@ -2082,6 +2122,16 @@
       "de": "Fertigkeiten. {points}. Zweige: {branches}.",
       "en": "Skills. {points}. Branches: {branches}.",
       "ko": "기술. {points}. 계통: {branches}."
+    },
+    {
+      "de": "Flanke links",
+      "en": "Left flank",
+      "ko": "왼쪽 측면"
+    },
+    {
+      "de": "Flanke rechts",
+      "en": "Right flank",
+      "ko": "오른쪽 측면"
     },
     {
       "de": "Fliege zu {name}.",
@@ -2754,6 +2804,11 @@
       "ko": "확대, 버튼"
     },
     {
+      "de": "Hinten",
+      "en": "Rear",
+      "ko": "후방"
+    },
+    {
       "de": "Hinterlegen",
       "en": "Deposit",
       "ko": "맡기기"
@@ -2897,6 +2952,16 @@
       "de": "Installiert: Fassung {version}",
       "en": "Installed: version {version}",
       "ko": "설치됨: 버전 {version}"
+    },
+    {
+      "de": "Instanz",
+      "en": "Instance",
+      "ko": "임무"
+    },
+    {
+      "de": "Instanz. {label}.",
+      "en": "Instance. {label}.",
+      "ko": "임무. {label}."
     },
     {
       "de": "Inventar",
@@ -3164,6 +3229,11 @@
       "ko": "전투 중인 적 없음."
     },
     {
+      "de": "Kein Gegner im Ziel.",
+      "en": "No enemy targeted.",
+      "ko": "적을 대상으로 지정하지 않음."
+    },
+    {
       "de": "Kein Ok-Knopf gefunden.",
       "en": "No Ok button found.",
       "ko": "확인 버튼을 찾을 수 없음."
@@ -3207,6 +3277,11 @@
       "de": "Kein Weg zu {name} gefunden.{hint}",
       "en": "No path to {name} found.{hint}",
       "ko": "{name}까지 가는 길을 찾을 수 없음.{hint}"
+    },
+    {
+      "de": "Kein Weg zu {name}: das Wegenetz verbindet deinen Standort nicht mit dem Ziel. Es liegt {MetersRemaining(distance)} nach {direction}.",
+      "en": "No path to {name}: the navigation mesh does not connect where you stand to the target. It is {MetersRemaining(distance)} to the {direction}.",
+      "ko": "{name}까지 가는 길이 없음: 길 정보가 현재 위치와 목적지를 잇지 않음. 목적지는 {direction} 방향으로 {MetersRemaining(distance)} 떨어져 있음."
     },
     {
       "de": "Kein Wegenetz, führe in Luftlinie.",
@@ -3439,6 +3514,11 @@
       "ko": "시스템 음성 출력을 사용할 수 없음. 전투 경고는 스크린 리더로 출력."
     },
     {
+      "de": "Keine Sprachausgabe des Systems verfügbar. Die Lage kommt über den Screenreader.",
+      "en": "No system speech available. Your position goes through the screen reader.",
+      "ko": "시스템 음성 출력을 사용할 수 없음. 위치는 스크린 리더가 읽음."
+    },
+    {
       "de": "Keine Spuren in diesem Gebiet.",
       "en": "No trails in this area.",
       "ko": "이 지역에 발자취 없음."
@@ -3539,6 +3619,16 @@
       "ko": "이 지역에서 에테라이트를 찾을 수 없음."
     },
     {
+      "de": "Keinen {StoreyLinkWord(rise)} auf die Höhe von {name} gemessen. Noch {flatMetres:F0} Meter {direction}.{TargetHeight(rise)}",
+      "en": "No {StoreyLinkWordEn(rise)} to the height of {name} was measured. {flatMetres:F0} meters {direction} left.{TargetHeight(rise)}",
+      "ko": "{name} 높이까지 이어지는 {StoreyLinkWordEn(rise)}이 측정되지 않음. {direction} 방향으로 {flatMetres:F0}미터 남음.{TargetHeight(rise)}"
+    },
+    {
+      "de": "Keinen {StoreyLinkWord(rise)} gemessen. Laufe auf diesem Boden Richtung {name}.{TargetHeight(rise)}",
+      "en": "No {StoreyLinkWordEn(rise)} measured. Walking on this floor toward {name}.{TargetHeight(rise)}",
+      "ko": "{StoreyLinkWordEn(rise)}이 측정되지 않음. 이 층에서 {name} 쪽으로 이동 중.{TargetHeight(rise)}"
+    },
+    {
       "de": "Keins von {total} Rezepten ist mit dem Beutelinhalt herstellbar",
       "en": "None of {total} recipes can be made from the bag",
       "ko": "소지품으로 만들 수 있는 제작법이 {total}개 중 하나도 없음"
@@ -3559,6 +3649,16 @@
       "ko": "소리 확인: 길안내 신호음이 앞, 오른쪽, 뒤에서 차례로 난다. 그다음 경유지 알림음과 도착 알림음, 부딪힘 알림음과 높낮이 알림음, 마지막으로 HP 신호음과 MP 신호음이 난다."
     },
     {
+      "de": "Klangsatz",
+      "en": "Sound set",
+      "ko": "소리 세트"
+    },
+    {
+      "de": "Klangsatz {value}.",
+      "en": "Sound set {value}.",
+      "ko": "소리 세트 {value}."
+    },
+    {
       "de": "Klassen",
       "en": "Classes",
       "ko": "클래스"
@@ -3572,6 +3672,11 @@
       "de": "Klassen: {classes}",
       "en": "Classes: {classes}",
       "ko": "클래스: {classes}"
+    },
+    {
+      "de": "Klassisch, eine Glocke für alle Töne",
+      "en": "Classic, one bell for every sound",
+      "ko": "클래식, 모든 소리에 같은 종소리"
     },
     {
       "de": "Knopf Zufälliges Aussehen nicht gefunden.",
@@ -3699,6 +3804,36 @@
       "ko": "상점"
     },
     {
+      "de": "Lage zum Gegner",
+      "en": "Position to enemy",
+      "ko": "적 기준 위치"
+    },
+    {
+      "de": "Lage zum Gegner: {value}.",
+      "en": "Position to enemy: {value}.",
+      "ko": "적 기준 위치: {value}."
+    },
+    {
+      "de": "Lage-Stimme Deutsch",
+      "en": "Position voice German",
+      "ko": "독일어 위치 음성"
+    },
+    {
+      "de": "Lage-Stimme Englisch",
+      "en": "Position voice English",
+      "ko": "한국어 위치 음성"
+    },
+    {
+      "de": "Lage-Stimme {value}.",
+      "en": "Position voice {value}.",
+      "ko": "위치 음성 {value}."
+    },
+    {
+      "de": "Lage-Töne anhören",
+      "en": "Listen to position tones",
+      "ko": "위치 신호음 미리 듣기"
+    },
+    {
       "de": "Lande.",
       "en": "Landing.",
       "ko": "착륙 중."
@@ -3709,6 +3844,16 @@
       "ko": "느림"
     },
     {
+      "de": "Laufe den eingetragenen Punkt von {name}. Noch {flatMetres:F0} Meter {direction}.{TargetHeight(rise)}",
+      "en": "Walking the recorded point for {name}. {flatMetres:F0} meters {direction} left.{TargetHeight(rise)}",
+      "ko": "{name} 쪽으로 기록해 둔 지점까지 이동 중. {direction} 방향으로 {flatMetres:F0}미터 남음.{TargetHeight(rise)}"
+    },
+    {
+      "de": "Laufe die Treppe zu {name}. Erst nach Norden, dann nach unten.",
+      "en": "Walking the stairs to {name}. North first, then down.",
+      "ko": "{name} 쪽 계단으로 이동 중. 먼저 북쪽으로, 그다음 아래로."
+    },
+    {
       "de": "Laufe zu Koordinaten {mapX:0.0}, {mapY:0.0}.",
       "en": "Walking to coordinates {mapX:0.0}, {mapY:0.0}.",
       "ko": "{mapX:0.0}, {mapY:0.0} 좌표로 이동 중."
@@ -3717,6 +3862,16 @@
       "de": "Laufe zu {name}.",
       "en": "Walking to {name}.",
       "ko": "{name}까지 이동 중."
+    },
+    {
+      "de": "Laufe zum Abgang von {name}.",
+      "en": "Walking to the way down to {name}.",
+      "ko": "{name} 쪽으로 내려가는 길까지 이동 중."
+    },
+    {
+      "de": "Laufe zur Tür von {name}.",
+      "en": "Walking to the door for {name}.",
+      "ko": "{name} 쪽 문까지 이동 중."
     },
     {
       "de": "Laut Spielstand fehlen dir hier noch Ätherströme.",
@@ -3732,6 +3887,16 @@
       "de": "Lautstärke AoE-Warnung",
       "en": "AoE warning volume",
       "ko": "장판 경고음 음량"
+    },
+    {
+      "de": "Lautstärke Lage-Stimme",
+      "en": "Position voice volume",
+      "ko": "위치 음성 음량"
+    },
+    {
+      "de": "Lautstärke Lage-Töne",
+      "en": "Position tone volume",
+      "ko": "위치 신호음 음량"
     },
     {
       "de": "Lautstärke Leben und Mana",
@@ -4102,6 +4267,11 @@
       "de": "Nein",
       "en": "No",
       "ko": "아니오"
+    },
+    {
+      "de": "Neu, jeder Ton ein eigenes Instrument",
+      "en": "New, every sound its own instrument",
+      "ko": "새 소리, 소리마다 다른 악기"
     },
     {
       "de": "Neue Aufgabe. {text}",
@@ -4707,6 +4877,11 @@
       "de": "Rezeptansicht: {view}, Umschalter, {index} von {total}",
       "en": "Recipe view: {view}, toggle, {index} of {total}",
       "ko": "제작법 보기: {view}, 전환 버튼, {index}, 전체 {total}"
+    },
+    {
+      "de": "Richtung egal",
+      "en": "No positionals",
+      "ko": "방향 상관없음"
     },
     {
       "de": "Ring",
@@ -5484,6 +5659,11 @@
       "ko": "가루다 이벤트 중 시프트 브레이크"
     },
     {
+      "de": "Tempo Lage-Stimme",
+      "en": "Position voice speed",
+      "ko": "위치 음성 속도"
+    },
+    {
       "de": "Tempo Warnstimme",
       "en": "Warning voice speed",
       "ko": "경고 음성 속도"
@@ -5512,6 +5692,11 @@
       "de": "Titelbildschirm",
       "en": "Title screen",
       "ko": "타이틀 화면"
+    },
+    {
+      "de": "Ton",
+      "en": "Tone",
+      "ko": "신호음"
     },
     {
       "de": "Ton-Beacon nicht verfügbar.",
@@ -5689,6 +5874,11 @@
       "ko": "여기서 건너는 지점까지 가는 길이 없음."
     },
     {
+      "de": "Vorne",
+      "en": "Front",
+      "ko": "정면"
+    },
+    {
       "de": "Vorschau-Modell nicht eindeutig, Aussehen nicht lesbar.",
       "en": "Preview model not identifiable, appearance cannot be read.",
       "ko": "미리보기 모델을 특정할 수 없어 외모를 읽을 수 없음."
@@ -5847,6 +6037,11 @@
       "de": "Welt",
       "en": "World",
       "ko": "필드"
+    },
+    {
+      "de": "Welt. {label}.",
+      "en": "World. {label}.",
+      "ko": "필드. {label}."
     },
     {
       "de": "Wer hat angegriffen",

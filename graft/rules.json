@@ -134,6 +134,47 @@
       ]
     },
     {
+      "name": "positional-voice-culture-code",
+      "file": "FF14Accessibility/Services/PositionalVoiceService.cs",
+      "why": "원본 v6.08.145의 위치 음성(적 기준 정면·측면·후방)은 독일어가 아니면 영어 음성을 고른다. 한국어 모드에서 영어 음성이 '왼쪽 측면'을 읽으면 소리는 나는데 알아들을 수가 없다. 경고 음성의 warning-voice-culture-code와 같은 결함이고 같은 방법으로 고친다. 독일어가 아닌 칸이 한국어 모드에서 한국어 음성 칸이 되므로 메뉴 이름도 대장에서 '한국어 위치 음성'으로 옮겼다.",
+      "find": [
+        "        var want = german ? \"de\" : \"en\";"
+      ],
+      "replace": [
+        "        // Loc.CultureCode, not \"en\": the non-German slot is the Korean voice in the",
+        "        // Korean build, and an English voice reads the Korean zone names unintelligibly.",
+        "        var want = german ? \"de\" : Loc.CultureCode;"
+      ]
+    },
+    {
+      "name": "positional-voice-sample-korean",
+      "file": "FF14Accessibility/Services/PositionalVoiceService.cs",
+      "why": "미리듣기 예문이 고정 영어(Left flank. Rear.)라 한국어 모드에서 한국어 음성을 골라도 영어 문장을 읽는다. 듣고 고르라는 예문이 실제로 듣게 될 말과 달라진다. 한국어 모드에서만 대장의 구역 이름 둘로 예문을 만든다.",
+      "find": [
+        "                                     : AccessibilityStrings.PositionalVoiceSampleEn);"
+      ],
+      "replace": [
+        "                                     : Loc.IsKorean",
+        "                                         ? $\"{AccessibilityStrings.PositionalZoneName(PositionalZone.FlankLeft)}. {AccessibilityStrings.PositionalZoneName(PositionalZone.Rear)}.\"",
+        "                                         : AccessibilityStrings.PositionalVoiceSampleEn);"
+      ]
+    },
+    {
+      "name": "storey-link-word-korean",
+      "file": "FF14Accessibility/Services/AccessibilityStrings.cs",
+      "why": "원본은 오르내리는 길 낱말을 독일어용과 영어용 함수 둘로 나눠 문장에 끼운다. 대장은 영어 문장의 보간 자리를 그대로 써야 해서 한국어 문장에도 영어용 함수가 들어가고, 그대로 두면 한국어 문장 가운데서 'way up'이 나간다. 한국어 모드에서만 그 함수가 한국어 낱말을 내게 한다. 두 낱말 모두 '길'로 끝나서 대장 문장의 조사 '이'가 맞는다.",
+      "find": [
+        "    private static string StoreyLinkWordEn(float rise) => rise > 0f ? \"way up\" : \"way down\";"
+      ],
+      "replace": [
+        "    // Korean build: the catalog's Korean sentences keep the English sentence's",
+        "    // placeholder, so this word is the one spoken inside them.",
+        "    private static string StoreyLinkWordEn(float rise) => Loc.IsKorean",
+        "        ? (rise > 0f ? \"올라가는 길\" : \"내려가는 길\")",
+        "        : (rise > 0f ? \"way up\" : \"way down\");"
+      ]
+    },
+    {
       "name": "uireader-yesno-korean",
       "file": "FF14Accessibility/Services/UIReaderService.cs",
       "why": "한국 클라이언트의 예/아니오 라벨. 원본 v5.95의 이 줄에서 일본어 라벨이 물음표로 깨져 있는데 그건 원본의 결함이라 여기서 고치지 않는다 - upstream-reports에 남긴다.",

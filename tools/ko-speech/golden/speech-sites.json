@@ -188,6 +188,12 @@
       "why": "`/acc keys`가 파일로 남기는 진단 보고서의 머리글이다. 사람에게는 개수만 말한다."
     },
     {
+      "file": "Services/NavigationService.cs",
+      "rule": "umlaut",
+      "text": "Gewölbe",
+      "why": "원본 v6.08.145의 `BrowserSetName`이 낸다. 그 값은 목록 세트가 바뀔 때의 로그 두 줄(`_log.Info`)에만 들어가고 말하지 않는다. 사람에게는 `CategorySetInstance`·`CategorySetWorld`가 대장의 한국어로 말한다."
+    },
+    {
       "file": "Services/PlacesService.cs",
       "rule": "umlaut",
       "text": "Ätheryt",

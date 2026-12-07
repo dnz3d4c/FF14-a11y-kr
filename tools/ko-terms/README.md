@@ -38,8 +38,11 @@
 | Action | 기술 이름 | `Name` | 51,501 |
 | Pet | 소환수 이름 | `Name` | 104 |
 | Status | 상태 이름 | `Name` | 5,601 |
+| ActionTransient | 기술 설명 | `Description` | 3,402 |
 
 열 이름이 시트마다 다르다. `Addon`만 `Text`고 나머지 셋은 `Name`이다 — 짐작한 것이 아니라 `Lumina.Excel.Sheets`의 형 정의를 반사로 읽어 확인했다.
+
+`ActionTransient`는 2026-12-07에 더했다. 방향 지정 기술의 `측면공격`·`후방공격`처럼 기술 이름에는 없고 설명에만 있는 낱말을 **기술 번호로** 읽는다. 행 번호가 `Action`과 같아서, 원본이 상수로 적어 둔 기술 번호를 그대로 쓰면 된다. 표에 없는 `ClassJob`·`MainCommand`·`PlaceName`은 `Program.cs`의 목록이 갖는다.
 
 행 수가 적은 시트는 통째로 훑는 것이 빠르다. `Pet`은 104행이라 덤프를 그대로 읽으면 된다.
 

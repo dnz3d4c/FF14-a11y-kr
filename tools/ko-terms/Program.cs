@@ -78,6 +78,9 @@ var known = new List<Sheet>
     // 지명. 원본이 장소 이름을 문장에 박아 둔 자리(블런더빌 코스 이름, PlaceName
     // 4470-4475)가 있어서, 그 한국어판 이름을 행 번호로 확인할 때 쓴다.
     Make<PlaceName>("PlaceName", r => r.Name.ExtractText()),
+    // 기술 설명문. 방향 지정 기술의 정면·측면·후방 낱말은 이름이 아니라 설명에만
+    // 있어서, 기술 번호로 그 행의 한국어 설명을 읽을 때 쓴다.
+    Make<ActionTransient>("ActionTransient", r => r.Description.ExtractText()),
 };
 
 // `--sheet`는 모드 앞뒤 어디에 와도 된다. 떼어 내고 나머지를 예전처럼 읽는다.

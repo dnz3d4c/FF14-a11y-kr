@@ -22,7 +22,7 @@ OUT = Path(__file__).resolve().parent / "out"
 # MainCommand는 2026-09-25다 - 창 제목이 Addon 블록에서 탭 이름과 안 갈려서, 그 창을
 # 여는 메인 메뉴 명령 이름으로 가른다. PlaceName은 2026-10-18이다 - 원본이 블런더빌
 # 코스 이름을 문장에 박아 두어서 그 한국어판 지명을 행 번호로 확인해야 했다.
-SHEETS = ("Addon", "Action", "Pet", "Status", "ClassJob", "MainCommand", "PlaceName")
+SHEETS = ("Addon", "Action", "Pet", "Status", "ClassJob", "MainCommand", "PlaceName", "ActionTransient")
 
 # 시트를 안 적은 줄은 Addon이다. 대장의 옛 줄들이 전부 `addon` 하나만 갖는
 # 모양이라 그 130줄을 옮겨 적지 않고 기본값으로 읽는다.
