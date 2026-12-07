@@ -34,6 +34,7 @@
 - Ctrl+F10 — 현재 열려 있는 메뉴 읽기
 - Ctrl+F11 — 말하기 멈추기
 - Ctrl+Delete — 내 HP와 MP 말해 주기
+- Shift+Delete — 대상으로 지정한 적의 정면, 측면, 후방 중 어디에 서 있는지 말해 주기
 - Ctrl+End — 채집가의 GP 말해 주기
 - Ctrl+L — 레벨과 남은 경험치 말하기
 - Shift+L — 휴식 구역과 휴식 보너스 말하기
