@@ -157,6 +157,15 @@ SPEECH_RID = re.compile(r"^runtimes/win/lib/net\d+\.\d+/System\.Speech\.dll$")
 #: 자리에서 빨개진다.
 PARTY_MONITOR_MP3 = re.compile(r"^assets/partymonitor/(?:[1-8]_-?\d+|dead|full)\.mp3$")
 
+#: 소리 세트 「새 소리」의 효과음. 원본 v6.08.145가 들여왔다(`GennySounds`).
+#:
+#: 힐 모니터 음성과 같은 까닭으로 폴더가 아니라 이름 모양에 건다 - 소문자 낱말을
+#: 밑줄로 잇고 끝에 음높이 숫자가 붙을 수 있다(`cue_drop_ahead`, `gauge_tank_740`).
+#: 원본 릴리스 압축을 열어 42개가 이 모양을 하나도 안 벗어나는 것을 확인했다
+#: (2026-12-07, 사용자 승인). 개수는 못박지 않는다. 파일이 빠지면 모드가 그 사실을
+#: 말하고 클래식 소리로 돌아가므로 침묵하지 않는다.
+GENNY_SOUND_WAV = re.compile(r"^assets/sounds/[a-z]+(?:_[a-z0-9]+)*\.wav$")
+
 #: 설치본 안에서 힐 모니터 음성이 있어야 하는 자리. 원본이 DLL 옆에서 찾는다
 #: (`Plugin.cs`의 `PartyMonitorService` 생성).
 PARTY_MONITOR_DIR = Path("assets") / "partymonitor"
@@ -246,7 +255,7 @@ def zip_problems(crcs: dict[str, int]) -> list[str]:
     """압축 목록에서 규칙을 어긴 것들. 이름마다 CRC를 받는다."""
     problems = []
     for name in crcs:
-        if SPEECH_RID.match(name) or PARTY_MONITOR_MP3.match(name):
+        if SPEECH_RID.match(name) or PARTY_MONITOR_MP3.match(name) or GENNY_SOUND_WAV.match(name):
             continue
         if "/" in name or "\\" in name:
             problems.append(f"압축 안에 폴더가 있다: {name}")

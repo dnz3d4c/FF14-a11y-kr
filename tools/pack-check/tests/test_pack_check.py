@@ -108,6 +108,36 @@ def test_그_폴더에_모르는_파일이_섞이면_잡는다():
     assert any("readme.txt" in p for p in problems)
 
 
+def test_새_소리_세트가_폴더째_들어가도_지난다():
+    """원본 v6.08.145가 효과음 42개를 `assets/sounds/`에 담아 배포한다.
+
+    원본 릴리스 압축(`latest.zip`)을 열어 42개 이름이 우리 압축과 같은 것을
+    확인했다(2026-12-07). 힐 모니터 음성과 같이 폴더가 아니라 이름 모양에 건다.
+    """
+    names = [
+        "assets/sounds/aoe_bright.wav",
+        "assets/sounds/cue_drop_ahead.wav",
+        "assets/sounds/cue_skill_ready.wav",
+        "assets/sounds/gauge_healer_1397.wav",
+        "assets/sounds/vital_hp.wav",
+    ]
+
+    assert pack_check.zip_problems(zip_crcs(names)) == []
+
+
+def test_소리_폴더에_모르는_파일이_섞이면_잡는다():
+    names = [
+        "assets/sounds/readme.txt",
+        "assets/sounds/Aoe.wav",
+        "assets/sounds/sub/cue_bump.wav",
+        "assets/sounds/cue_bump.wav.exe",
+    ]
+    problems = pack_check.zip_problems(zip_crcs(names))
+
+    for name in names:
+        assert any(name in p for p in problems), name
+
+
 def test_dll이_빠지면_잡는다():
     crcs = {n: c for n, c in zip_crcs().items() if n != "FF14Accessibility.dll"}
     assert any("FF14Accessibility.dll" in p for p in pack_check.zip_problems(crcs))
