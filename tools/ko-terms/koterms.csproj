@@ -2,6 +2,10 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- 개발 머신의 scoop SDK가 11로 올라가면서 그 폴더에 .NET 10 런타임이 없다.
+         2026-12-07 발행 검사가 여기서 섰다. 이 도구는 메이저 버전에 매이지 않으므로
+         10이 없으면 더 높은 런타임에서 돈다. 10이 있으면 그대로 10을 쓴다. -->
+    <RollForward>Major</RollForward>
     <Nullable>disable</Nullable>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
