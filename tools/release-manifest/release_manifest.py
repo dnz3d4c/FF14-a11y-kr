@@ -868,8 +868,8 @@ def manifest_versions(directory: Path, where: str = "릴리스의") -> dict[str,
 #: `context`가 `f"v{version}"`로 만들고, 그 버전은 `normalize_version`이 네 마디로
 #: 맞춘 것이라 마디 수가 흔들리지 않는다.
 #:
-#: **이 저장소에는 우리 판이 아닌 릴리스가 같이 있다.** `.github/actions/dalamud-refs`가
-#: 참조 어셈블리를 `dalamud-kr-15.0.3.2` 같은 태그로 올려 둔다. 거기에는 `repo.json`도
+#: **이 저장소에는 우리 판이 아닌 릴리스가 같이 있다.** CI가 쓰던 참조 어셈블리가
+#: `dalamud-kr-15.0.3.2` 같은 태그로 올라가 있다(CI는 2026-12-07에 걷어냈다). 거기에는 `repo.json`도
 #: `installer.json`도 없으므로, 그것을 이전 판으로 집으면 `gather_bump_facts`가
 #: 매니페스트를 받다가 `no assets match the file pattern`으로 죽는다 - 실제로 첫 판을
 #: 내다가 거기서 섰다. 안 거르면 "릴리스가 하나도 없다"와 "우리 판이 하나도 없다"가

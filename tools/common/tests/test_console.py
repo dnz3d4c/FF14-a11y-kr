@@ -60,7 +60,6 @@ def test_cp1252_콘솔에서도_도구가_한국어를_낸다() -> None:
     root = _repo_root()
     tools = [
         "tools/docs-check/docs_check.py",
-        "tools/ci-check/ci_check.py",
     ]
     for tool in tools:
         done = subprocess.run(

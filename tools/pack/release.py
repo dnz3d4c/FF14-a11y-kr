@@ -346,7 +346,7 @@ def upstream_tag(repo: Path) -> str | None:
     **우리 버전에서 역산하지 않는다.** 원본이 `v6.08.8`처럼 세 마디에 앞자리 0을
     붙여 적기 시작해서, 우리 `6.8.8.0`에서는 그 이름을 만들 길이 아예 없다 -
     앞 두 마디로 만들면 `v6.8`이 되어 있지도 않은 태그를 찾는다. 서브모듈에서
-    직접 읽는다. `sync.yml`이 이미 그렇게 한다.
+    직접 읽는다.
     """
     return git_upstream(repo, ["describe", "--tags", "--exact-match", "HEAD"])
 
