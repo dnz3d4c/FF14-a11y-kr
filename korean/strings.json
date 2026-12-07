@@ -126,7 +126,7 @@
     {
       "de": " Wenn du den Weg dorthin kennst, lauf ihn einmal selbst ab: {key} startet und beendet die Aufzeichnung einer Spur. Danach nehme ich sie.",
       "en": " If you know the way there, walk it once yourself: {key} starts and stops recording a trail. I will use it after that.",
-      "ko": " 가는 길을 알면 한 번 직접 걸어 가면 됨: {key} 키로 발자취 기록을 시작하고 종료함. 그다음부터는 그 발자취를 따라감."
+      "ko": " 가는 길을 알면 한 번 직접 걸어서 발자취를 기록해야 함: {key} 키로 기록을 시작하고 종료함. 그다음부터는 그 발자취를 따라 이동함."
     },
     {
       "de": " Wirkt: {effects}.",
@@ -3231,7 +3231,7 @@
     {
       "de": "Kein Gegner im Ziel.",
       "en": "No enemy targeted.",
-      "ko": "적을 대상으로 지정하지 않음."
+      "ko": "적이 대상으로 지정되지 않음."
     },
     {
       "de": "Kein Ok-Knopf gefunden.",
