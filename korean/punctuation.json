@@ -72,6 +72,15 @@
       "when": "2026-09-20"
     },
     {
+      "de": "Klick auf Ziel {index} von {count}.",
+      "kind": "형식",
+      "faults": [
+        "쉼표"
+      ],
+      "why": "결정 3·4의 숫자 형식이 원문 von을 쉼표로 옮긴다(2026-09-29 사용자 결정)",
+      "when": "2026-12-08"
+    },
+    {
       "de": " Seite {current} von {total}.",
       "kind": "형식",
       "faults": [

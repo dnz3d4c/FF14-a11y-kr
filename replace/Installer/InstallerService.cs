@@ -2183,49 +2183,31 @@ public sealed partial class InstallerService
         }
     }
 
-    /// <summary>Kopiert die entpackten Plugin-Dateien (DLL, JSON-Manifest, PDB,
-    /// Tolk.dll, nvdaControllerClient64.dll, NAudio*.dll) in den devPlugins-Zielordner.
-    /// Kopiert alle Dateien im ZIP-Root (Struktur live verifiziert), notfalls
-    /// rekursiv, falls die ZIP einen Unterordner enthält.</summary>
-    private static void DeployPluginFiles(string extractDir, string targetDir)
+    /// <summary>Kopiert die entpackten Plugin-Dateien in den devPlugins-Zielordner
+    /// und BEHÄLT DIE UNTERORDNER. Das Plugin sucht seine Klänge neben der DLL
+    /// unter assets\sounds und assets\partymonitor, und die Windows-Fassung von
+    /// System.Speech liegt unter runtimes\win\lib. Die frühere Fassung kopierte
+    /// nur die Dateien im ZIP-Root - alle Unterordner fehlten beim Spieler.
+    ///
+    /// Packt ein Archiv alles in genau einen Hüllordner (keine Datei im Root),
+    /// wird dieser Ordner als Wurzel genommen, so wie es die alte Rückfallregel
+    /// für solche Archive tat.</summary>
+    internal static void DeployPluginFiles(string extractDir, string targetDir)
     {
-        Directory.CreateDirectory(targetDir);
-
-        var files = Directory.GetFiles(extractDir);
-        if (files.Length == 0)
-            files = Directory.GetFiles(extractDir, "*", SearchOption.AllDirectories);
-
-        foreach (var file in files)
+        var sourceRoot = extractDir;
+        while (Directory.GetFiles(sourceRoot).Length == 0)
         {
-            var dest = Path.Combine(targetDir, Path.GetFileName(file));
-            File.Copy(file, dest, overwrite: true);
+            var subDirs = Directory.GetDirectories(sourceRoot);
+            if (subDirs.Length != 1) break;
+            sourceRoot = subDirs[0];
         }
 
-        DeployAssetTree(extractDir, targetDir);
-    }
-
-    /// <summary>
-    /// Copies <c>assets/</c> with its folder structure kept. The heal monitor
-    /// opens its voice clips from <c>assets\partymonitor</c> next to the DLL;
-    /// flattening them (or skipping them, as the root-only copy above does)
-    /// leaves the monitor silent for good - it does not retry a failed load.
-    /// <c>runtimes/</c> stays out on purpose: it only holds a duplicate of
-    /// System.Speech.dll that the build already placed at the root.
-    /// </summary>
-    private static void DeployAssetTree(string extractDir, string targetDir)
-    {
-        var source = Path.Combine(extractDir, "assets");
-        if (!Directory.Exists(source)) return;
-
-        var root = Path.GetFullPath(targetDir).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
-        foreach (var file in Directory.GetFiles(source, "*", SearchOption.AllDirectories))
+        Directory.CreateDirectory(targetDir);
+        foreach (var file in Directory.GetFiles(sourceRoot, "*", SearchOption.AllDirectories))
         {
-            var relative = Path.GetRelativePath(extractDir, file);
-            var dest = Path.GetFullPath(Path.Combine(targetDir, relative));
-            // The archive is foreign input. Nothing may land outside the plugin folder.
-            if (!dest.StartsWith(root, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException($"Archive entry escapes the plugin folder: {relative}");
-
+            // ZipFile.ExtractToDirectory lehnt Einträge außerhalb des Zielordners
+            // bereits ab; der relative Pfad bleibt damit innerhalb von targetDir.
+            var dest = Path.Combine(targetDir, Path.GetRelativePath(sourceRoot, file));
             Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
             File.Copy(file, dest, overwrite: true);
         }

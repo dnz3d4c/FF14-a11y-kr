@@ -419,6 +419,11 @@
       "ko": "0은 분류 열기. 분류 안에서 0은 아이템 게임 메뉴 열기. 4는 뒤로. Delete는 닫기."
     },
     {
+      "de": "0 öffnet die Kategorie. Plus zurück zu den Kategorien. Entf schließt.",
+      "en": "0 opens the category. Plus returns to the categories. Delete closes.",
+      "ko": "0은 분류 열기. 플러스는 분류 목록으로 돌아가기. Delete는 닫기."
+    },
+    {
       "de": "0 öffnet die Klasse. Plus zurück zu den Klassen. Entf schließt.",
       "en": "0 opens the class. Plus returns to the classes. Delete closes.",
       "ko": "0은 클래스 열기. 플러스는 클래스 목록으로 돌아가기. Delete는 닫기."
@@ -847,6 +852,16 @@
       "de": "Auslöser: ",
       "en": "Trigger: ",
       "ko": "발동 지점: "
+    },
+    {
+      "de": "Ausrichten abgebrochen.",
+      "en": "Aiming cancelled.",
+      "ko": "조준 취소됨."
+    },
+    {
+      "de": "Ausrichten hat zu lange gedauert, abgebrochen. Details im Log.",
+      "en": "Aiming took too long and was cancelled. Details in the log.",
+      "ko": "조준이 너무 오래 걸려 취소됨. 자세한 내용은 로그에."
     },
     {
       "de": "Ausrichtung nicht bestaetigt. Selbst ausweichen.",
@@ -1367,6 +1382,11 @@
       "de": "Das Fenster ist noch offen.",
       "en": "The window is still open.",
       "ko": "창이 아직 열려 있음."
+    },
+    {
+      "de": "Das Fernrohr dreht sich nicht weiter. Ziel noch {direction}, etwa {degrees} Grad. Details im Log.",
+      "en": "The telescope does not turn any further. Target still {direction}, about {degrees} degrees. Details in the log.",
+      "ko": "망원경이 더 돌아가지 않음. 대상은 아직 {direction}, 약 {degrees}도. 자세한 내용은 로그에."
     },
     {
       "de": "Das Inventar oder die Arsenaltruhe ist noch nicht verfügbar.",
@@ -2107,6 +2127,11 @@
       "de": "Fenster-Zähler nicht lesbar, Vergleich offen.",
       "en": "The window counter cannot be read; comparison pending.",
       "ko": "창의 카운터를 읽을 수 없음, 비교는 보류."
+    },
+    {
+      "de": "Fernrohr offen. Strg plus Numpad 5 richtet das Fernrohr aus und klickt auf das Ziel.",
+      "en": "Telescope open. Ctrl plus Numpad 5 aims the telescope and clicks the target.",
+      "ko": "망원경이 열림. 컨트롤 숫자패드 5는 망원경을 조준하고 대상을 클릭하기."
     },
     {
       "de": "Fertig mit {value}",
@@ -2969,9 +2994,19 @@
       "ko": "소지품"
     },
     {
+      "de": "Inventar als Kategorienliste",
+      "en": "Inventory as category list",
+      "ko": "소지품을 분류별 목록으로"
+    },
+    {
       "de": "Inventar ist leer.",
       "en": "Inventory is empty.",
       "ko": "소지품이 비어 있음."
+    },
+    {
+      "de": "Inventar, Kategorien: {count}",
+      "en": "Inventory, categories: {count}",
+      "ko": "소지품, 분류: {count}개"
     },
     {
       "de": "Inventar, weiterer Reiter",
@@ -3212,6 +3247,11 @@
       "de": "Kein Fenster fokussiert. {visibleCount} Fenster sichtbar, Liste im Log.",
       "en": "No window focused. {visibleCount} windows visible, list written to log.",
       "ko": "활성 창 없음. 보이는 창 {visibleCount}개, 목록은 로그에."
+    },
+    {
+      "de": "Kein Fernrohr-Ziel in den Spieldaten gefunden.",
+      "en": "No telescope target found in the game data.",
+      "ko": "게임 데이터에서 망원경 대상을 찾지 못함."
     },
     {
       "de": "Kein Flugweg gefunden, ich laufe.",
@@ -3677,6 +3717,21 @@
       "de": "Klassisch, eine Glocke für alle Töne",
       "en": "Classic, one bell for every sound",
       "ko": "클래식, 모든 소리에 같은 종소리"
+    },
+    {
+      "de": "Klick auf Ziel {index} von {count}.",
+      "en": "Clicked target {index} of {count}.",
+      "ko": "대상 {index} 클릭함, 전체 {count}."
+    },
+    {
+      "de": "Klick auf Ziel.",
+      "en": "Clicked target.",
+      "ko": "대상을 클릭함."
+    },
+    {
+      "de": "Klick nicht möglich, Details im Log.",
+      "en": "Could not click, details in the log.",
+      "ko": "클릭할 수 없음. 자세한 내용은 로그에."
     },
     {
       "de": "Knopf Zufälliges Aussehen nicht gefunden.",
@@ -4877,6 +4932,11 @@
       "de": "Rezeptansicht: {view}, Umschalter, {index} von {total}",
       "en": "Recipe view: {view}, toggle, {index} of {total}",
       "ko": "제작법 보기: {view}, 전환 버튼, {index}, 전체 {total}"
+    },
+    {
+      "de": "Richte das Fernrohr aus. Bitte keine Tasten drücken. Strg plus Numpad 5 bricht ab.",
+      "en": "Aiming the telescope. Please do not press any keys. Ctrl plus Numpad 5 cancels.",
+      "ko": "망원경을 조준하는 중. 아무 키도 누르지 말아야 함. 컨트롤 숫자패드 5는 취소."
     },
     {
       "de": "Richtung egal",
@@ -6184,9 +6244,19 @@
       "ko": "대상 HP: {Percent(cur, max)}%."
     },
     {
+      "de": "Ziel am Rand, {direction}. Drehe mit den Pfeiltasten ein Stück dorthin und drücke noch einmal Strg plus Numpad 5.",
+      "en": "Target at the edge, {direction}. Turn a little that way with the arrow keys and press Ctrl plus Numpad 5 again.",
+      "ko": "대상이 화면 가장자리에 있음, {direction}. 화살표 키로 그쪽으로 조금 돌린 다음 컨트롤 숫자패드 5를 다시 눌러야 함."
+    },
+    {
       "de": "Ziel erreicht: {name}.",
       "en": "Target reached: {name}.",
       "ko": "도착: {name}."
+    },
+    {
+      "de": "Ziel nicht im Bild, {direction}. Drehe mit den Pfeiltasten dorthin und drücke noch einmal Strg plus Numpad 5.",
+      "en": "Target not in view, {direction}. Turn there with the arrow keys and press Ctrl plus Numpad 5 again.",
+      "ko": "대상이 화면 밖에 있음, {direction}. 화살표 키로 그쪽을 향한 다음 컨트롤 숫자패드 5를 다시 눌러야 함."
     },
     {
       "de": "Ziel ohne Namen",
@@ -6277,6 +6347,11 @@
       "de": "Zu {target} führt kein Weg, und in der Nähe gibt es keinen erreichbaren Punkt. Der Zugang liegt weiter weg.",
       "en": "No route to {target}, and no reachable spot nearby either. The way in is further off.",
       "ko": "{target}까지 가는 길이 없고, 근처에 닿을 수 있는 지점도 없음. 입구가 더 멀리 있음."
+    },
+    {
+      "de": "Zuerst die Kategorien. 0 öffnet die Kategorie. Plus zurück zu den Kategorien. In der Kategorie: 2 und 8 oder 4 und 6 der vorige oder nächste Gegenstand, 7 und 9 die vorige oder nächste Kategorie, 5 die Beschreibung, 0 das Spielmenü des Gegenstands, beim Händler mit Verkaufen, Ende der letzte Gegenstand. Entf schließt das Inventar.",
+      "en": "Categories come first. 0 opens the category. Plus returns to the categories. Inside a category: 2 and 8 or 4 and 6 the previous or next item, 7 and 9 the previous or next category, 5 the description, 0 the item's game menu, at a vendor with Sell, End the last item. Delete closes the inventory.",
+      "ko": "처음에는 분류 목록. 0은 분류 열기. 플러스는 분류 목록으로 돌아가기. 분류 안에서: 2와 8 또는 4와 6은 이전 또는 다음 아이템, 7과 9는 이전 또는 다음 분류, 5는 설명, 0은 아이템 게임 메뉴, 상인에게서는 판매 포함, End는 마지막 아이템. Delete는 소지품 닫기."
     },
     {
       "de": "Zuerst die Klassen. 0 öffnet die Klasse. Plus zurück zu den Klassen. In der Klasse: 2 und 8 eine Reihe, 4 und 6 der vorige oder nächste Gegenstand, 7 und 9 die vorige oder nächste Ausrüstungsart, 5 die Beschreibung, 0 das Spielmenü, Ende der letzte Gegenstand. Entf schließt.",
@@ -6732,6 +6807,11 @@
       "de": "hier in diesem Gebiet. Ist keines geladen, suche ueber die Kategorie der Gegner.",
       "en": "here in this area. If no specimen is loaded, look via the enemy category.",
       "ko": "이 지역에 있음. 불러온 개체가 없으면 적 분류에서 찾아야 함."
+    },
+    {
+      "de": "hinter der Blickrichtung",
+      "en": "behind the view",
+      "ko": "시야 뒤쪽"
     },
     {
       "de": "hinter links",
