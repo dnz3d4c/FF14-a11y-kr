@@ -20,5 +20,6 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2"><PrivateAssets>all</PrivateAssets></PackageReference>
     <Using Include="Xunit" />
     <Compile Include="../../Installer/KrHookSelection.cs" Link="Installer/KrHookSelection.cs" />
+    <Compile Include="../../Installer/KrUpdaterOverride.cs" Link="Installer/KrUpdaterOverride.cs" />
   </ItemGroup>
 </Project>

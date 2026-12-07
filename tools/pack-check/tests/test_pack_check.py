@@ -853,7 +853,7 @@ def test_PATH의_dotnet이_런타임뿐이면_안_쓴다(tmp_path, monkeypatch):
 
 def test_요구하는_달라무드_버전은_설치_프로그램_상수에서_읽는다():
     # 검사가 따로 숫자를 들고 있으면 설치 프로그램과 갈라져도 아무도 모른다.
-    assert pack_check.required_hook_version(REPO) == "15.0.4.0"
+    assert pack_check.required_hook_version(REPO) == "15.0.4.2"
 
 
 def _bundled(root, *, hook=True, now="15.0.3.7", backup="15.0.3.5"):
@@ -891,3 +891,36 @@ def test_백업이_없으면_잡는다(tmp_path):
     # 남의 설정에 쓰는 유일한 자리라 되돌릴 길이 남아야 한다.
     settings = _bundled(tmp_path, backup=None)
     assert any("백업" in p for p in pack_check.bundle_problems(tmp_path, settings, "15.0.3.7"))
+
+
+def _updater_root(root, *, marker=None, backup=True):
+    target = root / "versions" / "updater-v0.5.6-4f6ebd1d"
+    target.mkdir(parents=True)
+    (target / "Dalamud.Updater.Gui.exe").write_bytes(b"ours")
+    (target / ".ready").write_text("sha256:x", encoding="utf-8")
+    if marker is not None:
+        (target / ".kr-override").write_text(marker, encoding="utf-8")
+    if backup:
+        (target / ".kr-original").mkdir()
+        (target / ".kr-original" / "Dalamud.Updater.Gui.exe").write_bytes(b"official")
+    return root
+
+
+def test_업데이터_창이_우리_빌드로_바뀌었으면_지난다(tmp_path):
+    root = _updater_root(tmp_path, marker="0.5.6.9524")
+    assert pack_check.updater_override_problems(root, "0.5.6.9524") == []
+
+
+def test_업데이터_창을_안_바꿨으면_잡는다(tmp_path):
+    # 공식 0.5.6 창은 한섭 2026.11.25용 후크를 거부해 1초마다 검증 실패 창을 띄운다.
+    root = _updater_root(tmp_path, marker=None)
+    assert any("0.5.6.9524" in p for p in pack_check.updater_override_problems(root, "0.5.6.9524"))
+
+
+def test_원본을_백업하지_않았으면_잡는다(tmp_path):
+    root = _updater_root(tmp_path, marker="0.5.6.9524", backup=False)
+    assert any("백업" in p for p in pack_check.updater_override_problems(root, "0.5.6.9524"))
+
+
+def test_업데이터_창_빌드_번호는_설치_프로그램_상수에서_읽는다():
+    assert pack_check.updater_override_version(REPO) == "0.5.6.9524"

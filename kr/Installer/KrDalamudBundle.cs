@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO.Compression;
 using System.Security.Cryptography;
 
@@ -32,27 +33,41 @@ namespace FF14AccessibilityInstaller;
 internal static class KrDalamudBundle
 {
     /// <summary>The Dalamud version this plugin is built and checked against.</summary>
-    public const string RequiredVersion = "15.0.4.0";
+    public const string RequiredVersion = "15.0.4.2";
 
     /// <summary>The asset package the bundle carries, and the oldest one accepted.</summary>
     public const int RequiredAssets = 452;
 
     /// <summary>The release page a person can open, printed when fetching fails.</summary>
     public const string ReleasePage =
-        "https://github.com/dnz3d4c/FF14-a11y-kr/releases/tag/dalamud-kr-full-15.0.4.0";
+        "https://github.com/dnz3d4c/FF14-a11y-kr/releases/tag/dalamud-kr-full-15.0.4.2";
 
     private const string DownloadUrl =
-        "https://github.com/dnz3d4c/FF14-a11y-kr/releases/download/dalamud-kr-full-15.0.4.0/dalamud-kr-15.0.4.0-full.zip";
+        "https://github.com/dnz3d4c/FF14-a11y-kr/releases/download/dalamud-kr-full-15.0.4.2/dalamud-kr-15.0.4.2-full.zip";
 
     /// <summary>
     /// SHA-256 of the asset, upper case hex. Checked before anything is unpacked,
     /// because this archive goes straight into the folder Dalamud is loaded from.
     /// </summary>
     private const string ArchiveSha256 =
-        "6CFC5DB14092C52756992EA3FA14E17A09D3609E7FDED8FC7816300A180C1335";
+        "EFF45F3A90A90E20BCCE75B6CDD3ED06BEBA53EF029FFD8C6630B685692AC4BB";
 
     private static string HooksRoot => Path.Combine(KrProfile.Root, "addon", "Hooks");
     private static string AssetsRoot => Path.Combine(KrProfile.Root, "dalamudAssets");
+
+    /// <summary>Our rebuild of the updater window, as the bundle carried it (KrUpdaterOverride).</summary>
+    private static string UpdaterGuiSource => Path.Combine(KrProfile.Root, KrUpdaterOverride.SourceFolder);
+
+    /// <summary>Points the updater override at a throwaway folder, so the pack check
+    /// does not write into the real updater (same arrangement as FF14ACC_KR_PROFILE).</summary>
+    public const string UpdaterAppRootOverrideVariable = "FF14ACC_KR_UPDATER_APPROOT";
+
+    /// <summary>Where the updater's bootstrap keeps its unpacked releases. Fixed in the
+    /// bootstrap to LocalApplicationData\KrDalamudUpdater.</summary>
+    private static string UpdaterAppRoot =>
+        Environment.GetEnvironmentVariable(UpdaterAppRootOverrideVariable) is { Length: > 0 } overridden
+            ? overridden
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KrDalamudUpdater");
 
     /// <summary>
     /// Makes sure the required hook and assets are on disk and the updater is set
@@ -68,11 +83,61 @@ internal static class KrDalamudBundle
         Action<string> warn)
     {
         var complete = KrHookSelection.HookReady(HooksRoot, RequiredVersion)
-                       && KrHookSelection.AssetsReady(KrProfile.AssetVersionPath, RequiredAssets);
+                       && KrHookSelection.AssetsReady(KrProfile.AssetVersionPath, RequiredAssets)
+                       && Directory.Exists(UpdaterGuiSource);
         if (!complete && !await TryInstallAsync(download, info, warn))
             return;
 
         PointUpdater(info, warn);
+        OverrideUpdaterWindow(info, warn);
+    }
+
+    /// <summary>
+    /// Puts our rebuild of the updater window over updater 0.5.6's, which refuses
+    /// the hook above (KrUpdaterOverride has the why). Runs the bootstrap once with
+    /// --extract-only when it has never unpacked 0.5.6, which is the case right
+    /// after a first install. Every failure is reported and returns.
+    /// </summary>
+    private static void OverrideUpdaterWindow(Action<string> info, Action<string> warn)
+    {
+        var versions = Path.Combine(UpdaterAppRoot, "versions");
+        try
+        {
+            if (!Directory.Exists(UpdaterGuiSource)) return;
+
+            var state = KrUpdaterOverride.Check(versions);
+            // Only for the real updater: the bootstrap always unpacks into its own
+            // fixed folder, so running it under the override would write there.
+            if (state == KrUpdaterOverride.State.NoTarget
+                && Environment.GetEnvironmentVariable(UpdaterAppRootOverrideVariable) is not { Length: > 0 }
+                && File.Exists(KrProfile.UpdaterPath))
+            {
+                using var bootstrap = Process.Start(new ProcessStartInfo(KrProfile.UpdaterPath, "--extract-only")
+                {
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                });
+                bootstrap?.WaitForExit(120_000);
+                state = KrUpdaterOverride.Check(versions);
+            }
+
+            switch (state)
+            {
+                case KrUpdaterOverride.State.NoTarget:
+                    info(Loc.Get("KrUpdaterOverrideSkipped"));
+                    return;
+                case KrUpdaterOverride.State.Applied:
+                    return;
+                default:
+                    KrUpdaterOverride.CopyOver(UpdaterGuiSource, Path.Combine(versions, KrUpdaterOverride.TargetFolder));
+                    info(Loc.Get("KrUpdaterOverrideApplied"));
+                    return;
+            }
+        }
+        catch (Exception ex)
+        {
+            warn(Loc.Get("KrUpdaterOverrideFailed", ex.Message));
+        }
     }
 
     private static async Task<bool> TryInstallAsync(
@@ -153,6 +218,10 @@ internal static class KrDalamudBundle
             Replace(stagedHook, Path.Combine(HooksRoot, RequiredVersion));
         Replace(stagedAssets, Path.Combine(AssetsRoot, RequiredAssets.ToString()));
 
+        var stagedGui = Path.Combine(staging, KrUpdaterOverride.SourceFolder);
+        if (Directory.Exists(stagedGui))
+            Replace(stagedGui, UpdaterGuiSource);
+
         Directory.CreateDirectory(Path.Combine(AssetsRoot, "local"));
         var verTemp = KrProfile.AssetVersionPath + ".kr-bundle-tmp";
         File.WriteAllText(verTemp, RequiredAssets.ToString());
@@ -177,7 +246,8 @@ internal static class KrDalamudBundle
     /// measured on the development machine on 2026-10-18.
     ///
     /// No settings file means a first install: the updater writes its own on first
-    /// start, and updater 0.5.6 defaults to 15.0.4.0. Nothing to do then.
+    /// start, and our rebuild of the 0.5.6 window (KrUpdaterOverride) defaults to
+    /// 15.0.4.2. Nothing to do then.
     /// </summary>
     private static void PointUpdater(Action<string> info, Action<string> warn)
     {

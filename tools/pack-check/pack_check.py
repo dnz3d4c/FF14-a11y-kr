@@ -691,6 +691,54 @@ def bundle_problems(root: Path, settings: Path, version: str) -> list[str]:
     return problems
 
 
+_OVERRIDE_VERSION = re.compile(r'BuildVersion\s*=\s*"([0-9.]+)"')
+_OVERRIDE_FOLDER = re.compile(r'TargetFolder\s*=\s*"([^"]+)"')
+
+
+def updater_override_version(repo: Path) -> str:
+    """설치 프로그램이 업데이터 창 자리에 넣는 우리 빌드 번호. `KrUpdaterOverride.cs`가 단일 원천이다."""
+    text = (repo / "kr" / "Installer" / "KrUpdaterOverride.cs").read_text(encoding="utf-8")
+    match = _OVERRIDE_VERSION.search(text)
+    if match is None:
+        raise ValueError("KrUpdaterOverride.cs에서 BuildVersion을 못 읽었다")
+    return match.group(1)
+
+
+def _updater_override_folder(repo: Path) -> str:
+    text = (repo / "kr" / "Installer" / "KrUpdaterOverride.cs").read_text(encoding="utf-8")
+    match = _OVERRIDE_FOLDER.search(text)
+    if match is None:
+        raise ValueError("KrUpdaterOverride.cs에서 TargetFolder를 못 읽었다")
+    return match.group(1)
+
+
+def updater_override_problems(app_root: Path, version: str) -> list[str]:
+    """업데이터 창 교체가 끝난 부트스트랩 폴더가 갖춰야 할 둘.
+
+    공식 0.5.6 창은 한섭 2026.11.25용 후크를 거부해 1초마다 검증 실패 창을
+    띄운다(2026-12-07 사용자 보고). 남의 프로그램 파일을 덮는 자리라 원본도
+    남아야 한다.
+    """
+    problems = []
+    target = app_root / "versions" / "updater-v0.5.6-4f6ebd1d"
+    marker = target / ".kr-override"
+    written = marker.read_text(encoding="utf-8").strip() if marker.is_file() else None
+    if written != version:
+        problems.append(f"업데이터 창이 우리 빌드 {version}로 안 바뀌었다(표식 {written!r}): {target}")
+    if not any((target / ".kr-original").glob("*")):
+        problems.append(f"업데이터 창을 덮으면서 원본 백업을 안 남겼다: {target / '.kr-original'}")
+    return problems
+
+
+def _seed_updater_root(app_root: Path, folder: str) -> None:
+    """부트스트랩이 0.5.6을 풀어 둔 모양. 공식 창 파일과 `.ready`만 있다."""
+    target = app_root / "versions" / folder
+    target.mkdir(parents=True)
+    for name in ("Dalamud.Updater.Gui.exe", "KrDalamudUpdaterGui.dll"):
+        (target / name).write_bytes(b"official")
+    (target / ".ready").write_text("sha256:seed", encoding="utf-8")
+
+
 def _seed_dalamud(root: Path, *, marker: bool = True, assets: bool = True) -> None:
     """업데이터가 일을 마쳤을 때 남는 자취.
 
@@ -736,10 +784,18 @@ def _seed_profile(root: Path) -> None:
 
 
 def run_installer(
-    exe: Path, root: Path, shortcut_dir: Path | None = None, updater_settings: Path | None = None
+    exe: Path,
+    root: Path,
+    shortcut_dir: Path | None = None,
+    updater_settings: Path | None = None,
+    updater_app_root: Path | None = None,
 ) -> subprocess.CompletedProcess[str]:
     env = dict(os.environ)
     env["FF14ACC_KR_PROFILE"] = str(root)
+    # 설치 프로그램이 업데이터 창 파일을 덮는 자리가 있다. 버리는 폴더로
+    # 돌리지 않으면 검사가 실제 업데이터를 덮는다.
+    if updater_app_root is not None:
+        env["FF14ACC_KR_UPDATER_APPROOT"] = str(updater_app_root)
     # 설치 프로그램이 업데이터 설정의 HookVersion을 고치는 자리가 있다. 버리는
     # 파일로 돌리지 않으면 검사가 실제 사용자 설정에 쓴다.
     if updater_settings is not None:
@@ -1037,7 +1093,10 @@ def check_install_e2e(dist: Path) -> list[str]:
             encoding="utf-8",
         )
 
-        first = run_installer(exe, root, shortcut_dir, settings)
+        updater_app_root = workdir / "updater-app"
+        _seed_updater_root(updater_app_root, _updater_override_folder(REPO))
+
+        first = run_installer(exe, root, shortcut_dir, settings, updater_app_root)
         if first.returncode != 0:
             problems.append(
                 f"설치 프로그램이 실패했다(코드 {first.returncode}):\n{first.stdout}{first.stderr}"
@@ -1046,6 +1105,7 @@ def check_install_e2e(dist: Path) -> list[str]:
 
         problems += shortcut_problems(shortcut_dir)
         problems += bundle_problems(root, settings, required_hook_version(REPO))
+        problems += updater_override_problems(updater_app_root, updater_override_version(REPO))
 
         if not dotnet_branch_ran(first.stdout):
             problems.append(
@@ -1064,7 +1124,7 @@ def check_install_e2e(dist: Path) -> list[str]:
         problems += config_problems(config, first_id, str(dev_dir / f"{INTERNAL_NAME}.dll"))
 
         # 두 번째 실행: 갱신 경로다. 신원이 바뀌면 프로필에 죽은 항목이 쌓인다.
-        second = run_installer(exe, root, shortcut_dir, settings)
+        second = run_installer(exe, root, shortcut_dir, settings, updater_app_root)
         if second.returncode != 0:
             problems.append(f"두 번째 설치가 실패했다(코드 {second.returncode})")
         elif working_plugin_id(plugin_root) != first_id:
