@@ -853,7 +853,7 @@ def test_PATH의_dotnet이_런타임뿐이면_안_쓴다(tmp_path, monkeypatch):
 
 def test_요구하는_달라무드_버전은_설치_프로그램_상수에서_읽는다():
     # 검사가 따로 숫자를 들고 있으면 설치 프로그램과 갈라져도 아무도 모른다.
-    assert pack_check.required_hook_version(REPO) == "15.0.3.7"
+    assert pack_check.required_hook_version(REPO) == "15.0.4.0"
 
 
 def _bundled(root, *, hook=True, now="15.0.3.7", backup="15.0.3.5"):

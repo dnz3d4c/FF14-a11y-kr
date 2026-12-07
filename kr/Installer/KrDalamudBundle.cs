@@ -11,7 +11,9 @@ namespace FF14AccessibilityInstaller;
 /// in place, and that is the path we want back. It stalls whenever official
 /// Dalamud ships a FFXIVClientStructs the updater was not built against - measured
 /// again 2026-10-18: official 15.0.3.8 against the 15.0.3.7 build that updater
-/// 0.5.5 knows - and it exposes no way to pick a version.
+/// 0.5.5 knows - and it exposes no way to pick a version. Again 2026-12-07:
+/// updater 0.5.6 takes only 15.0.4.0 (KR game 2026.11.03) while official is
+/// 15.0.4.2, and it refuses the 15.0.3.7 this file used to point at.
 ///
 /// **Two differences from the first version of this file (2026-09).** It used to
 /// run only when no KR Dalamud was there at all. A profile still on 15.0.3.5
@@ -30,24 +32,24 @@ namespace FF14AccessibilityInstaller;
 internal static class KrDalamudBundle
 {
     /// <summary>The Dalamud version this plugin is built and checked against.</summary>
-    public const string RequiredVersion = "15.0.3.7";
+    public const string RequiredVersion = "15.0.4.0";
 
     /// <summary>The asset package the bundle carries, and the oldest one accepted.</summary>
-    public const int RequiredAssets = 445;
+    public const int RequiredAssets = 452;
 
     /// <summary>The release page a person can open, printed when fetching fails.</summary>
     public const string ReleasePage =
-        "https://github.com/dnz3d4c/FF14-a11y-kr/releases/tag/dalamud-kr-full-15.0.3.7";
+        "https://github.com/dnz3d4c/FF14-a11y-kr/releases/tag/dalamud-kr-full-15.0.4.0";
 
     private const string DownloadUrl =
-        "https://github.com/dnz3d4c/FF14-a11y-kr/releases/download/dalamud-kr-full-15.0.3.7/dalamud-kr-15.0.3.7-full.zip";
+        "https://github.com/dnz3d4c/FF14-a11y-kr/releases/download/dalamud-kr-full-15.0.4.0/dalamud-kr-15.0.4.0-full.zip";
 
     /// <summary>
     /// SHA-256 of the asset, upper case hex. Checked before anything is unpacked,
     /// because this archive goes straight into the folder Dalamud is loaded from.
     /// </summary>
     private const string ArchiveSha256 =
-        "3806B1D3DFA1ED3FA1069643B7FF44B25E73259483775D6177F00B7BE97FDF8F";
+        "6CFC5DB14092C52756992EA3FA14E17A09D3609E7FDED8FC7816300A180C1335";
 
     private static string HooksRoot => Path.Combine(KrProfile.Root, "addon", "Hooks");
     private static string AssetsRoot => Path.Combine(KrProfile.Root, "dalamudAssets");
@@ -175,7 +177,7 @@ internal static class KrDalamudBundle
     /// measured on the development machine on 2026-10-18.
     ///
     /// No settings file means a first install: the updater writes its own on first
-    /// start, and updater 0.5.5 defaults to 15.0.3.7. Nothing to do then.
+    /// start, and updater 0.5.6 defaults to 15.0.4.0. Nothing to do then.
     /// </summary>
     private static void PointUpdater(Action<string> info, Action<string> warn)
     {
